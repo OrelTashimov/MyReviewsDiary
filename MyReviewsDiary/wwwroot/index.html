@@ -1,0 +1,309 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyReviewsDiary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700&family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="brand" onclick="switchPage('home')">
+                📓 <span>MyReviewsDiary</span>
+            </div>
+
+            <nav class="nav-links">
+                <button class="nav-btn active" data-page="home" onclick="switchPage('home')" data-i18n="nav_home">Home</button>
+                <button class="nav-btn" data-page="diary" onclick="switchPage('diary')" data-i18n="nav_diary">My Diary</button>
+                <button class="nav-btn" data-page="community" onclick="switchPage('community')" data-i18n="nav_community">Community</button>
+                <button class="nav-btn" data-page="wishlist" onclick="switchPage('wishlist')" data-i18n="nav_wishlist">Wishlist</button>
+                <button class="nav-btn" data-page="stats" onclick="switchPage('stats')" data-i18n="nav_stats">Bookshelf & Stats</button>
+                <button class="nav-btn" data-page="register" onclick="switchPage('register')" data-i18n="nav_register">Register</button>
+            </nav>
+
+            <div class="controls">
+                <div class="theme-switcher" title="Theme">
+                    <button class="theme-dot active" data-t="white" onclick="setTheme('white')" title="White (Cozy)"></button>
+                    <button class="theme-dot" data-t="pink" onclick="setTheme('pink')" title="Pink"></button>
+                    <button class="theme-dot" data-t="black" onclick="setTheme('black')" title="Dark"></button>
+                    <button class="theme-dot" data-t="red" onclick="setTheme('red')" title="Red"></button>
+                </div>
+                <select class="lang-select" id="siteLang" onchange="setLanguage(this.value)">
+                    <option value="en" selected>EN</option>
+                    <option value="he">עב</option>
+                    <option value="ru">РУ</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- HOME PAGE -->
+        <section id="page-home" class="page active">
+            <div class="hero">
+                <h1 class="handwritten" data-i18n="hero_title">Your Cozy Corner for Books, Movies & Honest Feelings</h1>
+                <p data-i18n="hero_subtitle">Keep a private reading & watching notebook with dated pages, progress tracking, mood tags, and favorite quotes — and choose exactly what to share with the community.</p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" onclick="switchPage('diary')" data-i18n="hero_cta_diary">Open My Diary</button>
+                    <button class="btn btn-soft" onclick="switchPage('community')" data-i18n="hero_cta_comm">Browse Reviews</button>
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <div class="card feature-card">
+                    <h3 data-i18n="feat1_title">Private Notebook Pages</h3>
+                    <p data-i18n="feat1_desc">Add as many dated pages as you want while reading a book or watching a series to capture every reaction along the way.</p>
+                </div>
+                <div class="card feature-card">
+                    <h3 data-i18n="feat2_title">Granular Privacy Toggles</h3>
+                    <p data-i18n="feat2_desc">Decide separately whether to publish your review, keep your star rating private, or share your inner thoughts.</p>
+                </div>
+                <div class="card feature-card">
+                    <h3 data-i18n="feat3_title">Community & Wishlist</h3>
+                    <p data-i18n="feat3_desc">Explore reviews filtered by genre and preferred language, and save interesting titles straight to your TBR / Watchlist.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- MY DIARY PAGE -->
+        <section id="page-diary" class="page">
+            <div class="diary-topbar">
+                <h2 class="handwritten section-title" data-i18n="diary_heading">My Reading & Watching Diary</h2>
+                <div class="paper-controls">
+                    <span class="muted-label" data-i18n="paper_style_label">Paper Style:</span>
+                    <button class="btn btn-soft btn-sm" onclick="setPaperStyle('plain')" data-i18n="paper_plain">Plain</button>
+                    <button class="btn btn-soft btn-sm" onclick="setPaperStyle('lined')" data-i18n="paper_lined">Lined</button>
+                    <button class="btn btn-soft btn-sm" onclick="setPaperStyle('dotted')" data-i18n="paper_dotted">Dotted</button>
+                </div>
+            </div>
+
+            <div id="diary-paper" class="card paper-plain">
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label data-i18n="label_title">Title (Book / Movie / Series)</label>
+                        <input type="text" id="entryTitle" placeholder="e.g., The Secret History" />
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="label_category">Category</label>
+                        <select id="entryCategory">
+                            <option value="Book">Book</option>
+                            <option value="Movie">Movie</option>
+                            <option value="Series">Series</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label data-i18n="label_genre">Genre</label>
+                        <select id="entryGenre">
+                            <option value="Fantasy">Fantasy</option>
+                            <option value="Romance">Romance</option>
+                            <option value="Mystery">Mystery</option>
+                            <option value="Drama">Drama</option>
+                            <option value="Sci-Fi">Sci-Fi</option>
+                            <option value="Comedy">Comedy</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="label_progress">Progress (Current / Total pages or episodes)</label>
+                        <div class="progress-inputs">
+                            <input type="number" id="entryCurrent" value="1" min="0" oninput="updateProgressBar()" />
+                            <span>/</span>
+                            <input type="number" id="entryTotal" value="300" min="1" oninput="updateProgressBar()" />
+                        </div>
+                        <div class="progress-wrap">
+                            <div class="progress-fill" id="progressPreview" style="width: 1%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label data-i18n="label_rating">Star Rating</label>
+                    <div class="stars" id="starContainer">
+                        <span class="star filled" data-val="1" onclick="setStars(1)">★</span>
+                        <span class="star filled" data-val="2" onclick="setStars(2)">★</span>
+                        <span class="star filled" data-val="3" onclick="setStars(3)">★</span>
+                        <span class="star filled" data-val="4" onclick="setStars(4)">★</span>
+                        <span class="star" data-val="5" onclick="setStars(5)">★</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label data-i18n="label_moods">Mood Tags</label>
+                    <div class="mood-list" id="moodList">
+                        <span class="mood-chip" onclick="toggleMood(this)" data-mood="Cozy ☕">Cozy ☕</span>
+                        <span class="mood-chip" onclick="toggleMood(this)" data-mood="Heartbreaking 💔">Heartbreaking 💔</span>
+                        <span class="mood-chip" onclick="toggleMood(this)" data-mood="Funny 😂">Funny 😂</span>
+                        <span class="mood-chip" onclick="toggleMood(this)" data-mood="Thrilling 😱">Thrilling 😱</span>
+                        <span class="mood-chip" onclick="toggleMood(this)" data-mood="Thought-provoking 🤔">Thought-provoking 🤔</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label data-i18n="label_quote">Favorite Quote</label>
+                    <input type="text" id="entryQuote" placeholder="..." />
+                </div>
+
+                <div class="form-group">
+                    <label data-i18n="label_review">Review Summary (Optional to publish)</label>
+                    <textarea id="entryReview" placeholder="Write your review here..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <div class="pages-header">
+                        <label style="margin:0;" data-i18n="label_pages">Notebook Pages (Dated thoughts & feelings)</label>
+                        <button type="button" class="btn btn-soft btn-sm" onclick="addNotebookPage()" data-i18n="btn_add_page">+ Add Page</button>
+                    </div>
+                    <div id="notebookPagesContainer"></div>
+                </div>
+
+                <div class="toggles-group">
+                    <div class="toggle-row">
+                        <span class="toggle-label" data-i18n="toggle_review">Publish my review to the Community</span>
+                        <label class="switch">
+                            <input type="checkbox" id="pubReview" checked />
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-row">
+                        <span class="toggle-label" data-i18n="toggle_rating">Publish my star rating publicly</span>
+                        <label class="switch">
+                            <input type="checkbox" id="pubRating" checked />
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="toggle-row">
+                        <span class="toggle-label" data-i18n="toggle_thoughts">Also share my private notebook notes publicly</span>
+                        <label class="switch">
+                            <input type="checkbox" id="pubThoughts" />
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="saveDiaryEntry()" data-i18n="btn_save_entry">Save to Diary</button>
+            </div>
+
+            <h3 class="handwritten saved-heading" data-i18n="saved_entries_title">Saved Diary Entries</h3>
+            <div id="savedEntriesList"></div>
+        </section>
+
+        <!-- COMMUNITY PAGE -->
+        <section id="page-community" class="page">
+            <h2 class="handwritten section-title" data-i18n="comm_heading">Community Reviews</h2>
+
+            <div class="card">
+                <div class="filter-bar">
+                    <div>
+                        <label data-i18n="filter_search">Search</label>
+                        <input type="text" id="commSearch" oninput="renderCommunity()" placeholder="Title or keyword..." />
+                    </div>
+                    <div>
+                        <label data-i18n="filter_category">Category</label>
+                        <select id="commCat" onchange="renderCommunity()">
+                            <option value="All">All</option>
+                            <option value="Book">Book</option>
+                            <option value="Movie">Movie</option>
+                            <option value="Series">Series</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label data-i18n="filter_genre">Genre</label>
+                        <select id="commGenre" onchange="renderCommunity()">
+                            <option value="All">All</option>
+                            <option value="Fantasy">Fantasy</option>
+                            <option value="Romance">Romance</option>
+                            <option value="Mystery">Mystery</option>
+                            <option value="Drama">Drama</option>
+                            <option value="Sci-Fi">Sci-Fi</option>
+                            <option value="Comedy">Comedy</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label data-i18n="filter_lang">Preferred Review Language</label>
+                        <select id="commLangPref" onchange="renderCommunity()">
+                            <option value="en">English (First)</option>
+                            <option value="he">עברית (First)</option>
+                            <option value="ru">Русский (First)</option>
+                        </select>
+                    </div>
+                </div>
+                <label class="strict-lang-label">
+                    <input type="checkbox" id="commStrictLang" onchange="renderCommunity()" />
+                    <span data-i18n="filter_strict_lang">Show ONLY reviews in this language</span>
+                </label>
+            </div>
+
+            <div class="grid-2" id="communityList"></div>
+        </section>
+
+        <!-- WISHLIST PAGE -->
+        <section id="page-wishlist" class="page">
+            <h2 class="handwritten section-title" data-i18n="wish_heading">My Wishlist (TBR / Watchlist)</h2>
+            <div id="wishlistContainer" class="grid-2"></div>
+        </section>
+
+        <!-- STATS / BOOKSHELF PAGE -->
+        <section id="page-stats" class="page">
+            <h2 class="handwritten section-title" data-i18n="stats_heading">Bookshelf & Statistics</h2>
+            <div class="grid-3 stats-grid">
+                <div class="stat-card">
+                    <div class="stat-num" id="statTotal">0</div>
+                    <div class="stat-label" data-i18n="stat_total">Diary Entries</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num" id="statAvg">0.0</div>
+                    <div class="stat-label" data-i18n="stat_avg">Average Rating</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num" id="statGenre">-</div>
+                    <div class="stat-label" data-i18n="stat_genre">Top Genre</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 style="margin-bottom:12px;" data-i18n="shelf_title">My Virtual Shelf</h3>
+                <div id="shelfList" class="grid-3"></div>
+            </div>
+        </section>
+
+        <!-- REGISTER PAGE (MOCK) -->
+        <section id="page-register" class="page">
+            <div class="card register-card">
+                <h2 class="handwritten section-title" data-i18n="reg_heading">Create an Account</h2>
+                <form id="registerForm" onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label data-i18n="reg_name">Full Name</label>
+                        <input type="text" required placeholder="Your name" />
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="reg_email">Email</label>
+                        <input type="email" required placeholder="example@mail.com" />
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="reg_pass">Password</label>
+                        <input type="password" required placeholder="Choose a password" />
+                    </div>
+                    <button type="submit" class="btn btn-primary full-width" data-i18n="reg_btn">Sign Up</button>
+                </form>
+                <p id="regMessage" class="reg-success" data-i18n="reg_success">
+                    Welcome to MyReviewsDiary! (Demo registration — no data sent to a server)
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        MyReviewsDiary — Cozy Reading & Watching Journal
+    </footer>
+
+    <div id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
